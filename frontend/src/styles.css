@@ -14,15 +14,91 @@
   box-sizing: border-box;
 }
 
-body {
+html,
+body,
+#root {
   margin: 0;
-  min-height: 100vh;
+  height: 100%;
+  overflow: hidden;
 }
 
 .app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* The canvas fills the window; the engine sizes its backing store to match. */
+.stage {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
   display: grid;
   place-items: center;
-  align-content: center;
-  min-height: 100vh;
-  gap: 0.5rem;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.overlay-card {
+  max-width: 26rem;
+  padding: 2rem 2.5rem;
+  border-radius: 1rem;
+  background: #1c1c22;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.overlay-card h1 {
+  margin: 0 0 0.25rem;
+}
+
+.tagline {
+  margin: 0 0 1.5rem;
+  color: #bbb;
+}
+
+.primary {
+  padding: 0.75rem 2.5rem;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #4dd8ff, #ff5fd2);
+  color: #111;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.status {
+  color: #ddd;
+}
+
+.error {
+  margin-top: 1rem;
+  color: #ff8080;
+}
+
+.hint {
+  margin: 1.25rem 0 0;
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.toast {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.5rem;
+  background: rgba(30, 30, 36, 0.95);
+  color: #eee;
 }
