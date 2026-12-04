@@ -1,0 +1,27 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+build/
+*.zip
+*.tsbuildinfo
+coverage/
+
+# env files (only the example is committed)
+.env
+.env.*
+!.env.example
+
+# self-hosted MediaPipe assets (fetched by frontend/scripts/fetch-assets.mjs)
+frontend/public/models/*.task
+frontend/public/wasm/
+
+# logs / OS / editor
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/

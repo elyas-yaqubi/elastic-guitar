@@ -1,0 +1,6 @@
+node_modules
+dist
+coverage
+package-lock.json
+frontend/public/wasm
+docs/kickoff-prompt.md
