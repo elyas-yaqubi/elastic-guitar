@@ -1,0 +1,22 @@
+# Local Postgres 16 for development. Migrations in db/migrations run
+# automatically on first start (empty volume) via docker-entrypoint-initdb.d.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: guitar
+      POSTGRES_PASSWORD: guitar # local-only dev password
+      POSTGRES_DB: elastic_guitar
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U guitar -d elastic_guitar']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
