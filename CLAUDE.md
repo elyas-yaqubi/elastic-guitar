@@ -62,6 +62,18 @@ npm workspaces monorepo:
 | `npm test`                        | Vitest in every workspace                                  |
 | `npm run check`                   | lint + typecheck + test (what CI runs)                     |
 
+## Engine modules (frontend/src/engine)
+
+- `Engine.ts`: owns the rAF loop and the start/dispose lifecycle and reports status via callbacks.
+- `camera.ts`: getUserMedia into a hidden `<video>`, typed `CameraError` kinds.
+- `handTracker.ts`: MediaPipe wrapper (GPU then CPU fallback; skips unchanged video frames).
+- `hands.ts`: raw landmarks to canvas-space `TrackedHand`, per-hand One Euro filters.
+- `geometry.ts`: `Point`, `dist`, cover-fit rect, mirrored landmark mapping.
+- `smoothing.ts`: One Euro filter. `fps.ts`: FPS meter. `renderer.ts`: all canvas drawing.
+- `audio.ts`: Tone.js (M1: audio unlock only). `tuning.ts`: every tunable number.
+- MediaPipe assets: `frontend/scripts/fetch-assets.mjs` (postinstall) fills the
+  git-ignored `public/wasm/` and `public/models/`. CI sets `SKIP_MODEL_DOWNLOAD=1`.
+
 ## Architecture rules
 
 - The 60 fps loop (camera → detection → gestures → canvas → audio) is **plain
@@ -108,7 +120,7 @@ make small well-described commits, and give a manual test checklist.
 ## Progress
 
 - [x] M0 Scaffold
-- [ ] M1 Camera + hand tracking
+- [x] M1 Camera + hand tracking
 - [ ] M2 Pinch to create strings
 - [ ] M3 Strum and sound (minimum working app)
 - [ ] M4 Polish and UX

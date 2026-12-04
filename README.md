@@ -34,10 +34,19 @@ docs/       architecture, AWS console runbook, design decisions
 Requirements: Node 20+ (`.nvmrc`), npm 10+, Docker (for Postgres, from Milestone 5).
 
 ```bash
-npm install                      # installs all workspaces
+npm install                      # installs all workspaces + fetches MediaPipe assets
 cp frontend/.env.example frontend/.env.local
 npm run dev                      # http://localhost:5173
 ```
+
+`npm install` runs `frontend/scripts/fetch-assets.mjs`, which copies the MediaPipe
+WASM runtime into `frontend/public/wasm/` and downloads the hand landmarker model
+(7.8 MB) into `frontend/public/models/`. Both are git-ignored and served from our
+own origin, never a CDN. If the download failed (offline), re-run
+`npm run fetch-assets -w frontend`.
+
+Open the app, press **Start**, and allow camera access. Add `?debug=1` to the URL
+for the FPS counter, delegate (GPU/CPU), camera resolution and full hand skeletons.
 
 Optional, from Milestone 5: `docker compose up -d` starts Postgres 16 on port 5432.
 
